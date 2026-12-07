@@ -1,0 +1,29 @@
+.app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.masterVolume {
+  display: block;
+  margin-bottom: 2rem;
+
+  input[type='range'] {
+    width: 150px;
+    margin-left: 1rem;
+    vertical-align: middle;
+  }
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
