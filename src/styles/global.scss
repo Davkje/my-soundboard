@@ -1,13 +1,35 @@
 :root {
-  --color-background: #ffffff;
-  --color-text: #2c3e50;
-}
+  color-scheme: dark;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #181818;
-    --color-text: rgba(235, 235, 235, 0.64);
-  }
+  // Base
+  --color-background: #121212;
+  --color-text: #e6e6e6;
+  --color-text-muted: #8a8a8a;
+
+  // Accents
+  --color-progress: #e48b4e;
+  --color-volume: #606060;
+  --color-focus: #3a7bfd;
+
+  --color-ambience: #8eae8d;
+  --color-music: #8c93bc;
+  --color-sfx: #cb8e8e;
+
+  // Surfaces (cards, knobs, buttons)
+  --color-card: #1c1c1c;
+  --color-card-playing: #242424;
+  --color-card-border: #2c2c2c;
+  --color-card-border-playing: rgb(228 139 78 / 0.55);
+  --color-card-glow: rgb(228 139 78 / 0.12);
+  --color-card-text: var(--color-text);
+  --color-card-muted: var(--color-text-muted);
+  --color-control: #2c2c2c;
+  --color-control-pressed: #3a3a3a;
+  --color-active: var(--color-progress);
+  --color-active-text: #121212;
+  --color-track: #2c2c2c;
+  --color-thumb: #e6e6e6;
+  --color-knob: #242424;
 }
 
 *,
@@ -20,9 +42,10 @@
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   color: var(--color-text);
   background: var(--color-background);
-  line-height: 1.6;
+  line-height: 1.5;
   font-family:
     Inter,
     -apple-system,
@@ -34,4 +57,5 @@ body {
   font-size: 15px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
 }

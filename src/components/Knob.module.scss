@@ -1,0 +1,66 @@
+.knob {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 44px;
+  padding: 0 0.5rem 0 0.25rem;
+  border-radius: 6px;
+  cursor: ns-resize;
+  // Small target: block scrolling while turning the knob.
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+.dial {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+
+.body {
+  fill: var(--color-knob);
+}
+
+.track,
+.value {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.track {
+  stroke: var(--color-control);
+}
+
+.value {
+  stroke: var(--color-progress);
+}
+
+.pointer {
+  stroke: var(--color-text);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.label {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.readout {
+  font-variant-numeric: tabular-nums;
+}

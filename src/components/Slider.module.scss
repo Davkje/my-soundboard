@@ -1,0 +1,48 @@
+// Layout: [fill][gap][thumb][gap][rest]. Fill/rest are inset vertically so the
+// thumb sticks out above and below the track.
+.slider {
+  --thumb-width: 12px;
+  --gap: 4px;
+  --track-inset: 5px;
+  --usable: calc(100% - var(--thumb-width));
+
+  position: relative;
+  height: 46px;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+}
+
+.fill,
+.rest {
+  position: absolute;
+  top: var(--track-inset);
+  bottom: var(--track-inset);
+}
+
+.fill {
+  left: 0;
+  width: max(0px, calc(var(--value) * var(--usable) - var(--gap)));
+  background: var(--color-volume);
+}
+
+.rest {
+  right: 0;
+  width: max(0px, calc((1 - var(--value)) * var(--usable) - var(--gap)));
+  background: var(--color-track);
+}
+
+.thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--value) * var(--usable));
+  width: var(--thumb-width);
+  background: var(--color-thumb);
+}

@@ -1,0 +1,47 @@
+.timer {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+
+  // Only visible while a duck runs; keeps its space so the knobs don't shift.
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+
+  &[data-active='false'] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  svg {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.face {
+  fill: var(--color-knob);
+}
+
+.pie {
+  fill: none;
+  stroke: var(--color-progress);
+  stroke-dasharray: 100;
+  // Start at 12 o'clock.
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: drain var(--duration) linear forwards;
+}
+
+// Offset grows from 0 (full) to -100 (empty). The negative direction makes the
+// slice shrink clockwise, like a countdown.
+@keyframes drain {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}

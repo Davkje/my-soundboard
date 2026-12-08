@@ -1,0 +1,83 @@
+.equalizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.08em;
+  height: 0.8em;
+  flex: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+
+  &[data-active='true'] {
+    opacity: 1;
+
+    .bar {
+      animation-play-state: running;
+    }
+  }
+}
+
+.bar {
+  width: 0.14em;
+  // Each bar's tallest height; the animation scales within it.
+  height: calc(var(--max) * 100%);
+  background: currentColor;
+  transform-origin: bottom;
+  animation: bounce var(--duration) ease-in-out var(--delay) infinite alternate paused;
+
+  // Different max height, speed and phase per bar, using prime-ish durations
+  // so the pattern doesn't visibly repeat.
+  &:nth-child(1) {
+    --max: 0.6;
+    --duration: 0.53s;
+    --delay: -0.2s;
+  }
+  &:nth-child(2) {
+    --max: 0.4;
+    --duration: 0.71s;
+    --delay: -0.5s;
+  }
+  &:nth-child(3) {
+    --max: 1;
+    --duration: 0.43s;
+    --delay: -0.1s;
+  }
+  &:nth-child(4) {
+    --max: 0.7;
+    --duration: 0.61s;
+    --delay: -0.35s;
+  }
+  &:nth-child(5) {
+    --max: 0.75;
+    --duration: 0.67s;
+    --delay: -0.6s;
+  }
+}
+
+// Bars never go below this, so a muted-but-playing card still shows a flat line.
+$floor: 0.12;
+
+// Scale for a keyframe step: at --level 1 the bar reaches `$peak`, at 0 it stays at $floor.
+@function wave($peak) {
+  @return scaleY(calc(#{$floor} + #{$peak - $floor} * var(--level, 1)));
+}
+
+@keyframes bounce {
+  0% {
+    transform: wave(0.2);
+  }
+  35% {
+    transform: wave(0.9);
+  }
+  65% {
+    transform: wave(0.45);
+  }
+  100% {
+    transform: wave(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}
